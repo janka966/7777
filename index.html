@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Gift</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #1a1a2e, #16213e);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .card {
+            aspect-ratio: 1/1;
+            background-color: #4e4e6a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .flipped { background-color: white; transform: rotateY(180deg); color: #000; }
+
+        #typewriter-text {
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-top: 15px;
+            white-space: pre-wrap;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+        
+        .btn-action {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover { background: #ff4d6d; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div id="game-page" class="container">
+        <h2>A Little Game for You 🎁</h2>
+        <p>Match the pairs to reveal a surprise! 🤫</p>
+        <div class="grid" id="game-board"></div>
+    </div>
+
+    <div id="cake-page" class="container" style="display:none;">
+        <h2>Make a Wish 🎉</h2>
+        <div style="font-size: 80px; margin: 20px 0;">🎂</div>
+        <p>Close your eyes, make a wish, and blow out the candle! 🤫</p>
+        <button class="btn-action" onclick="showTextPage()">Blow the Candle 🌬️</button>
+    </div>
+
+    <div id="text-page" class="container" style="display:none;">
+        <img src="hhhhhhhh.jpeg" class="profile-pic" alt="Profile Image">
+        <div id="typewriter-text"></div>
+    </div>
+
+    <script>
+        // --- GAME LOGIC ---
+        const symbols = ['🎉', '💖', '🎁', '🍰', '🎉', '💖', '🎁', '🍰', '⭐', '🎈', '⭐', '🎈'];
+        let shuffled = symbols.sort(() => 0.5 - Math.random());
+        let board = document.getElementById('game-board');
+        let selected = [];
+        let matched = 0;
+
+        shuffled.forEach(s => {
+            let card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => {
+                if (selected.length < 2 && !card.classList.contains('flipped')) {
+                    card.innerText = s;
+                    card.classList.add('flipped');
+                    selected.push(card);
+                    if (selected.length === 2) {
+                        if (selected[0].innerText === selected[1].innerText) {
+                            matched++;
+                            selected = [];
+                            if (matched === symbols.length / 2) {
+                                setTimeout(() => { 
+                                    document.getElementById('game-page').style.display='none';
+                                    document.getElementById('cake-page').style.display='block';
+                                }, 600);
+                            }
+                        } else {
+                            setTimeout(() => {
+                                selected.forEach(c => { c.innerText = ''; c.classList.remove('flipped'); });
+                                selected = [];
+                            }, 600);
+                        }
+                    }
+                }
+            };
+            board.appendChild(card);
+        });
+
+        // --- TYPEWRITER LOGIC ---
+        const longText = "Happy Birthday! 🥳\n\nI wish you a life full of health, peace of mind, and success in every step you take towards your future. 🫶\n\nMay this new year of your life be stronger, wiser, and more beautiful than the last. I hope all your dreams and wishes come true one by one in the best possible way. 💕\n\n dhalasho wacan hiam";
+
+        function showTextPage() {
+            document.getElementById('cake-page').style.display = 'none';
+            document.getElementById('text-page').style.display = 'block';
+            let i = 0;
+            let target = document.getElementById('typewriter-text');
+            
+            function type() {
+                if (i < longText.length) {
+                    target.innerHTML += longText.charAt(i);
+                    i++;
+                    setTimeout(type, 60); 
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
